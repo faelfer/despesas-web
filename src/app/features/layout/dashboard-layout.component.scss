@@ -1,0 +1,63 @@
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  background: #f8f9fa;
+}
+
+aside {
+  background: linear-gradient(170deg, #073b4c, #0f6677);
+  color: #fff;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+h2 {
+  margin: 0;
+}
+
+nav {
+  display: grid;
+  gap: 8px;
+}
+
+a {
+  color: #d9f0f5;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+a.active,
+a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+button {
+  margin-top: auto;
+  border: 0;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+main {
+  padding: 24px;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    gap: 12px;
+  }
+
+  nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

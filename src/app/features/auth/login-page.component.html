@@ -1,0 +1,24 @@
+<section class="login-shell">
+  <div class="login-card">
+    <h1>Painel de Despesas</h1>
+    <p>Acesse com suas credenciais da API</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Usuario
+        <input type="text" formControlName="username" placeholder="usuario@email.com" />
+      </label>
+
+      <label>
+        Senha
+        <input type="password" formControlName="password" placeholder="********" />
+      </label>
+
+      <button type="submit" [disabled]="loading">{{ loading ? 'Entrando...' : 'Entrar' }}</button>
+
+      @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+      }
+    </form>
+  </div>
+</section>

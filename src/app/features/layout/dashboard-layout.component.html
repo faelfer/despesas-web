@@ -1,0 +1,15 @@
+<div class="shell">
+  <aside>
+    <h2>Despesas</h2>
+    <nav>
+      <a routerLink="/categorias" routerLinkActive="active">Categorias</a>
+      <a routerLink="/itens" routerLinkActive="active">Itens</a>
+      <a routerLink="/despesas" routerLinkActive="active">Despesas</a>
+    </nav>
+    <button type="button" (click)="logout()">Sair</button>
+  </aside>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>

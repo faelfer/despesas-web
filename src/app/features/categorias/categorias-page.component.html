@@ -1,0 +1,54 @@
+<section class="page">
+  <header>
+    <h1>Categorias</h1>
+    <form [formGroup]="filterForm" (ngSubmit)="loadCategorias()" class="inline-form">
+      <input formControlName="nome" placeholder="Filtrar por nome" />
+      <button type="submit">Buscar</button>
+    </form>
+  </header>
+
+  <article class="card">
+    <h2>{{ editingId ? 'Editar categoria' : 'Nova categoria' }}</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="grid-form">
+      <input formControlName="nome" placeholder="Nome" />
+      <textarea formControlName="descricao" rows="3" placeholder="Descricao"></textarea>
+      <div class="actions">
+        <button type="submit" [disabled]="saving">{{ saving ? 'Salvando...' : 'Salvar' }}</button>
+        <button type="button" class="ghost" (click)="resetForm()">Limpar</button>
+      </div>
+    </form>
+  </article>
+
+  <article class="card">
+    <h2>Lista ({{ totalItems }})</h2>
+    @if (loading) {
+    <p>Carregando...</p>
+    } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Descricao</th>
+          <th>Acoes</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (categoria of categorias; track categoria.id) {
+        <tr>
+          <td>{{ categoria.nome }}</td>
+          <td>{{ categoria.descricao || '-' }}</td>
+          <td>
+            <button type="button" class="ghost" (click)="edit(categoria)">Editar</button>
+            <button type="button" class="danger" (click)="remove(categoria.id)">Excluir</button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    }
+  </article>
+
+  @if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+  }
+</section>
